@@ -20,9 +20,14 @@ from src.utils.logger import log_event
 # Helpers
 # -------------------------
 
+_settings_cache = None
+
 def _settings():
-    with open("config/settings.yaml", "r", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    global _settings_cache
+    if _settings_cache is None:
+        with open("config/settings.yaml", "r", encoding="utf-8") as f:
+            _settings_cache = yaml.safe_load(f) or {}
+    return _settings_cache
 
 def _emit(action: str, path: str, extra: dict | None = None):
     """Send a unified alert + log for any FS action."""

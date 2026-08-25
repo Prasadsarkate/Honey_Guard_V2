@@ -9,4 +9,4 @@ schedule
 flask-socketio
 eventlet
 flask-cors
-
+rich

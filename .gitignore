@@ -1,0 +1,40 @@
+# ── Python ──────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ── Virtual Environment ────────────────
+.venv/
+venv/
+soc/
+ENV/
+
+# ── Secrets & Config (NEVER commit) ────
+config/secrets.json
+web/config.php
+.env
+
+# ── Logs ───────────────────────────────
+logs/*.log
+logs/*.txt
+
+# ── Windows Zone Identifiers ──────────
+*Zone.Identifier
+
+# ── IDE / Editor ──────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── OS Files ──────────────────────────
+*.bak
+*.tmp

@@ -2,9 +2,13 @@ honeyfiles:
   - passwords.txt
   - secret_keys.pem
   - bank_accounts.xlsx
+  - db_admin_credentials.txt
+  - admin_portal.html
 
 paths:
   - ./honeyfiles/
+  # Add more monitored directories below:
+  # - /path/to/sensitive/directory/
 
 rotation:
   enabled: true
@@ -19,3 +23,9 @@ alerts:
 logging:
   format: jsonl     # jsonl or text
   encrypted: false  # if true, uses AES via utils/encryption.py
+
+# Remote Dashboard (hosted on InfinityFree)
+remote_dashboard:
+  enabled: false
+  url: "https://your-domain.com/api/ingest.php"
+  api_key: "REPLACE_WITH_YOUR_API_KEY"

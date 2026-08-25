@@ -3,12 +3,12 @@ from flask_socketio import SocketIO, emit
 import os, json
 
 app = Flask(__name__)
-app.secret_key = "supersecretkey"   # change this for production
+app.secret_key = os.environ.get("HG_SECRET_KEY", "change-me-in-production")
 socketio = SocketIO(app)
 
-# -------- Dummy credentials (change to DB or config later) --------
-ADMIN_EMAIL = "admin@honeyguard.com"
-ADMIN_PASSWORD = "secure123"
+# -------- Credentials from environment (change defaults!) --------
+ADMIN_EMAIL = os.environ.get("HG_ADMIN_EMAIL", "admin@honeyguard.com")
+ADMIN_PASSWORD = os.environ.get("HG_ADMIN_PASSWORD", "change-me-in-production")
 
 # -------- Routes --------
 
